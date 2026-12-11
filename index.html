@@ -662,9 +662,6 @@ VIEWS.inicio = () => `
     </div>
   </form>
 </section>
-<section class="wrap" style="padding:0 20px 36px;text-align:center" id="video-inicio" aria-label="Vídeo de apresentação">
-  <video src="video-inicio.mp4" poster="video-inicio.jpg" controls playsinline preload="metadata" style="width:100%;max-width:360px;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 14px 30px -18px rgba(0,40,20,.55)">Seu navegador não reproduz vídeos.</video>
-</section>
 <section class="wrap" style="padding:0 20px 36px" id="campanha-motoristas">${campanhaMotoristas()}</section>
 
 <section class="faixa-secao">
@@ -682,7 +679,7 @@ VIEWS.inicio = () => `
 </section>
 
 <section class="wrap" style="padding:48px 20px 8px">
-  <div class="duas-col">
+  <div class="duas-col" style="align-items:center">
     <div>
       <h2>Para quem contrata</h2>
       <ul class="lista-simples">
@@ -690,9 +687,18 @@ VIEWS.inicio = () => `
         <li>Entregas de lojas, e-commerces e reposição de estoque.</li>
         <li>Coleta de peças e materiais para indústrias e obras.</li>
         <li>Histórico e comprovante de cada frete, útil para empresas.</li>
+        <li>Relatórios de cotações.</li>
       </ul>
       <a class="btn" href="#pedir">Pedir frete</a>
     </div>
+    <div id="video-inicio" style="text-align:center">
+      <video src="video-inicio.mp4" poster="video-inicio.jpg" controls playsinline preload="metadata" style="width:100%;max-width:360px;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 14px 30px -18px rgba(0,40,20,.55)">Seu navegador não reproduz vídeos.</video>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding:32px 20px 8px">
+  <div class="duas-col">
     <div>
       <h2>Para motoristas</h2>
       <ul class="lista-simples">
