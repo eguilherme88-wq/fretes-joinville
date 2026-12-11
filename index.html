@@ -294,6 +294,23 @@ input[type=time]{min-width:0;width:100%}
 </footer>
 
 <dialog id="dlg"><div class="dlg-corpo" id="dlg-corpo"></div></dialog>
+<dialog id="dlg-video" aria-label="Vídeo: como funciona" style="padding:0;border:0;background:transparent;max-width:min(92vw,420px);overflow:visible">
+  <button type="button" id="fechar-video" aria-label="Fechar vídeo" style="position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:1">×</button>
+  <video id="video-como-funciona" src="video-inicio.mp4" poster="video-inicio.jpg" controls playsinline preload="none" style="display:block;width:100%;max-height:86vh;aspect-ratio:9/16;border-radius:12px;background:#000"></video>
+</dialog>
+<style>#dlg-video::backdrop{background:rgba(0,0,0,.75)}</style>
+<script>
+(function(){
+  var dlg=document.getElementById('dlg-video'), v=document.getElementById('video-como-funciona');
+  function fechar(){ v.pause(); if(dlg.open) dlg.close(); }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('#abrir-video')){ dlg.showModal(); v.play().catch(function(){}); }
+    else if(e.target.closest && e.target.closest('#fechar-video')) fechar();
+    else if(e.target===dlg) fechar();
+  });
+  dlg.addEventListener('close',function(){ v.pause(); });
+})();
+</script>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -649,7 +666,10 @@ VIEWS.inicio = () => `
       <li>Documentos de cada motorista conferidos pela equipe</li>
       <li>Avaliações somente de fretes realizados pela plataforma</li>
     </ul>
-    <a href="#motorista" class="btn btn-linha">Sou motorista e quero receber pedidos</a>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <button type="button" class="btn" id="abrir-video">▶ Veja o vídeo e entenda como funciona</button>
+      <a href="#motorista" class="btn btn-linha">Sou motorista e quero receber pedidos</a>
+    </div>
   </div>
   <form class="placa" id="form-placa" aria-label="Começar pedido de frete">
     <div class="placa-in">
